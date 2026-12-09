@@ -38,7 +38,8 @@
     -->
     <tracesx.springboot.common.version>5.0.19-SNAPSHOT</tracesx.springboot.common.version>
 
-    <java.version>21</java.version>
+    <!-- Services build and run on Java 25 -->
+    <java.version>25</java.version>
 
     <!-- 5.x has the Jackson 3 annotations that keep the notification's date formats; 4.x ones are
       ignored by Jackson 3, so this also overrides the 4.x the mapping library brings -->
