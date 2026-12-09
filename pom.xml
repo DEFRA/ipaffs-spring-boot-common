@@ -15,6 +15,7 @@
 
   <properties>
 
+    <!-- The libraries stay on Java 21 bytecode while some consumers still run on Java 21 -->
     <java.version>21</java.version>
     <maven.compiler.source>${java.version}</maven.compiler.source>
     <maven.compiler.target>${java.version}</maven.compiler.target>
