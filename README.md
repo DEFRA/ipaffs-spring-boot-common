@@ -47,6 +47,7 @@ pools (e.g. several DataSources) can turn that off with
 | `spring.datasource.hikari.data-source-properties[socketTimeout]` | 90000 (90 s) | driver: none |
 | `spring.datasource.hikari.data-source-properties[loginTimeout]` | 15 (s) | driver: 30 |
 | `spring.datasource.hikari.data-source-properties[cancelQueryTimeout]` | 10 (s) | driver: none |
+| `spring.datasource.hikari.data-source-properties[connectRetryCount]` | 0 (off) | driver: 2 for Azure SQL |
 | `logging.level.com.zaxxer.hikari` | WARN | |
 
 Anything in the service's `application.yml` or environment overrides them, e.g.
@@ -55,6 +56,9 @@ Anything in the service's `application.yml` or environment overrides them, e.g.
 The `data-source-properties` are SQL Server driver settings. The driver lets them override the same
 settings in the JDBC URL, so the connection string only needs to say where the database is and how
 to authenticate. `socketTimeout` must stay above the service's longest query timeout.
+`connectRetryCount=0` turns off the driver's own reconnects. Otherwise HikariCP's validation of a
+dropped connection waits for the driver to log in again, and a failed login is retried after a
+10 s pause, both well past `connection-timeout`. HikariCP replaces and retries connections itself.
 
 ## Common Event library
 This module should be included as a dependency for TracesX Spring Boot microservice projects, whereby protective monitoring events are called.

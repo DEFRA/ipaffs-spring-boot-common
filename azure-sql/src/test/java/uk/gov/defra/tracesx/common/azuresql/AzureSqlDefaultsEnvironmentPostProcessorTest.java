@@ -61,7 +61,7 @@ class AzureSqlDefaultsEnvironmentPostProcessorTest {
   }
 
   @Test
-  void passesDriverTimeoutsToTheSqlServerDriver() {
+  void passesDriverSettingsToTheSqlServerDriver() {
     try (ConfigurableApplicationContext context = run()) {
       Properties driverProperties =
           context.getBean(HikariDataSource.class).getDataSourceProperties();
@@ -69,7 +69,8 @@ class AzureSqlDefaultsEnvironmentPostProcessorTest {
       assertThat(driverProperties)
           .containsEntry("socketTimeout", "90000")
           .containsEntry("loginTimeout", "15")
-          .containsEntry("cancelQueryTimeout", "10");
+          .containsEntry("cancelQueryTimeout", "10")
+          .containsEntry("connectRetryCount", "0");
     }
   }
 
