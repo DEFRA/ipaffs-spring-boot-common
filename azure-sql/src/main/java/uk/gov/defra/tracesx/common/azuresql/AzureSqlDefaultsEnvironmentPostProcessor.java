@@ -49,6 +49,13 @@ public class AzureSqlDefaultsEnvironmentPostProcessor implements EnvironmentPost
           // Seconds. When a query times out but the cancel gets no reply (a dead connection), the
           // driver closes the connection after this long instead of waiting on it
           Map.entry(DRIVER + "[cancelQueryTimeout]", "10"),
+          // Turns off the driver's own reconnects (2 for Azure SQL hosts if unset). With them on,
+          // validating a dropped connection makes the driver log in again and wait for that, up
+          // to loginTimeout and regardless of validation-timeout, so a request can wait well past
+          // connection-timeout (seen in TST as 13-17 s health checks). It also stops the driver
+          // retrying a failed first login after a 10 s pause; HikariCP replaces dropped
+          // connections and retries failed ones itself.
+          Map.entry(DRIVER + "[connectRetryCount]", "0"),
           // Pool warnings (e.g. failed validation, leaks) are what explain connection stalls
           Map.entry("logging.level.com.zaxxer.hikari", "WARN"));
 
